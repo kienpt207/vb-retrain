@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { AddType } from '../../store/AppContext';
+import { asset } from '../../utils/asset';
 
 interface SourceOption {
   type: NonNullable<AddType>;
@@ -18,8 +19,8 @@ const SOURCE_OPTIONS: SourceOption[] = [
 ];
 
 const IMPORT_OPTIONS: SourceOption[] = [
-  { type: 'notion', icon: 'N', img: '/notion.png', label: 'Import from Notion', sub: 'Pull pages and databases from your workspace' },
-  { type: 'nb', icon: 'LM', img: '/notebooklm.png', label: 'Import from NotebookLM', sub: 'Bring in notebooks and their sources' },
+  { type: 'notion', icon: 'N', img: asset('notion.png'), label: 'Import from Notion', sub: 'Pull pages and databases from your workspace' },
+  { type: 'nb', icon: 'LM', img: asset('notebooklm.png'), label: 'Import from NotebookLM', sub: 'Bring in notebooks and their sources' },
 ];
 
 function SourceRow({ opt, onPick }: { opt: SourceOption; onPick: (t: NonNullable<AddType>) => void }) {

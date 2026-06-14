@@ -1,5 +1,6 @@
 import { LIBRARY_DATA } from '../../data/libraryData';
 import type { AddType } from '../../store/AppContext';
+import { asset } from '../../utils/asset';
 
 interface Step2Props {
   addType: AddType;
@@ -47,7 +48,7 @@ function SourceBody({ addType }: { addType: AddType }) {
   if (addType === 'notion') {
     return (
       <>
-        <ConnectedPanel icon="N" img="/notion.png" title="Linh's Notion workspace" sub="Connected · 3 databases available" />
+        <ConnectedPanel icon="N" img={asset('notion.png')} title="Linh's Notion workspace" sub="Connected · 3 databases available" />
         <input placeholder="Paste a Notion page or database link" style={{ ...inputStyle, marginTop: 10, fontSize: 14 }} aria-label="Notion link" />
       </>
     );
@@ -55,7 +56,7 @@ function SourceBody({ addType }: { addType: AddType }) {
   if (addType === 'nb') {
     return (
       <>
-        <ConnectedPanel icon="LM" img="/notebooklm.png" title="NotebookLM · Google account" sub="Connected · 2 notebooks available" iconSmall />
+        <ConnectedPanel icon="LM" img={asset('notebooklm.png')} title="NotebookLM · Google account" sub="Connected · 2 notebooks available" iconSmall />
         <input placeholder="Paste a NotebookLM notebook link" style={{ ...inputStyle, marginTop: 10, fontSize: 14 }} aria-label="NotebookLM link" />
       </>
     );

@@ -1,4 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
+import { asset } from '../utils/asset';
 
 const NAV_ITEMS = [
   { label: 'Overview', path: '/overview' },
@@ -45,7 +46,7 @@ export function NavBar() {
         aria-label="Go to Overview"
       >
         <img
-          src="/mindframe-mark-color.png"
+          src={asset('mindframe-mark-color.png')}
           alt=""
           width={30}
           height={30}
