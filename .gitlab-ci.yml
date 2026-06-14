@@ -1,0 +1,128 @@
+# =============================================================================
+# egskit-delivery — Cloudflare Worker CI/CD
+# -----------------------------------------------------------------------------
+# Validates and deploys the worker in `deploy/`. All jobs are scoped to
+# changes under deploy/** so the rest of the EGS kit doesn't trigger them.
+#
+# Branch flow: feature/* -> development (default branch; integration + release)
+#   - validate:    every MR + push to development touching deploy/**
+#   - deploy:prod: manual, on development (default) -> prod (acdc.eastgate-software.com)
+# NOTE: no staging deploy job (skipped by request). Production deploy is a manual
+# gate — it still requires the one-time Entra setup (app reg, KV ids, secrets,
+# Expose-an-API, custom domain) from deploy/docs/entra-setup.md, or prod will 401.
+#
+# REQUIRED CI/CD variables (Settings > CI/CD > Variables; mask + protect):
+#   CLOUDFLARE_API_TOKEN     Wrangler deploy token (Workers Scripts: Edit). PROTECTED+MASKED.
+#   CLOUDFLARE_ACCOUNT_ID    Cloudflare account id.
+#   R2_ACCESS_KEY_ID         R2 S3 access key (upload.mjs).            MASKED.
+#   R2_SECRET_ACCESS_KEY     R2 S3 secret key (upload.mjs).           PROTECTED+MASKED.
+# OPTIONAL:
+#   R2_BUCKET                Defaults to "egskit-dev".
+#
+# NOT set here (set ONCE out-of-band per deploy/docs/entra-setup.md):
+#   Worker secrets ENTRA_CLIENT_SECRET + SESSION_SECRET via `wrangler secret put`
+#   (per env). `wrangler deploy` does NOT need them in the job environment.
+#
+# R2 sync: bundled inside `npm run deploy[:staging]` (build -> upload -> wrangler
+# deploy). The deploy jobs set R2_PREFIX so the upload (scripts/upload.mjs, which
+# honors the R2_PREFIX env override) targets the same slot the worker reads:
+# staging -> staging/ , prod -> delivery/.
+# =============================================================================
+
+stages:
+  - validate
+  - deploy
+
+default:
+  image: node:22
+  tags: [docker]               # adjust to your runner tags
+  cache:
+    key:
+      files:
+        - deploy/package-lock.json
+    paths:
+      - deploy/node_modules/
+  before_script:
+    - cd deploy
+    # sharp's prebuilt fails to install in clean CI (transitive via wrangler->miniflare);
+    # it's only used by `wrangler dev` image opt, never by build/test/deploy. Skip its scripts.
+    - npm ci --ignore-scripts
+
+# Only build pipelines for MRs and the long-lived branches, and only when the
+# worker actually changed. Avoids duplicate detached/branch pipelines.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+.deploy_changes: &deploy_changes
+  - "deploy/**/*"
+
+# -----------------------------------------------------------------------------
+# VALIDATE  (type-check + lint + tests + dependency audit)
+# -----------------------------------------------------------------------------
+test:
+  stage: validate
+  rules:
+    - changes: *deploy_changes
+  script:
+    - npm run type-check
+    - npx oxlint            # check-only (no --fix) in CI
+    # vitest with the junit reporter for GitLab's test report (plus console output)
+    - npx vitest run --reporter=default --reporter=junit --outputFile=junit.xml
+  artifacts:
+    when: always
+    reports:
+      junit: deploy/junit.xml
+    paths:
+      - deploy/junit.xml
+    expire_in: 1 week
+
+audit:
+  stage: validate
+  rules:
+    - changes: *deploy_changes
+  script:
+    # Security-scan gate: fail on HIGH+ in the production dependency tree.
+    - npm audit --omit=dev --audit-level=high
+
+# -----------------------------------------------------------------------------
+# Shared deploy setup: materialize deploy/.env from CI variables.
+# The npm scripts run `node --env-file=.env ...`, so the file must exist.
+# WORKER_BASE_URL is provided per-environment by the job.
+# -----------------------------------------------------------------------------
+.deploy_base:
+  stage: deploy
+  rules:
+    - changes: *deploy_changes
+      when: manual          # always a human gate before any deploy
+  before_script:
+    - cd deploy
+    - npm ci --ignore-scripts
+    - |
+      cat > .env <<EOF
+      CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID}
+      R2_ACCESS_KEY_ID=${R2_ACCESS_KEY_ID}
+      R2_SECRET_ACCESS_KEY=${R2_SECRET_ACCESS_KEY}
+      R2_BUCKET=${R2_BUCKET:-egskit-dev}
+      R2_PREFIX=${R2_PREFIX:-delivery}
+      WORKER_BASE_URL=${WORKER_BASE_URL}
+      EOF
+    # CLOUDFLARE_API_TOKEN is read from the job env by wrangler automatically.
+
+deploy:prod:
+  extends: .deploy_base
+  rules:
+    # Manual job, only on the default branch (development).
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes: *deploy_changes
+      when: manual
+  variables:
+    R2_PREFIX: "delivery"         # prod slot (matches env.production vars.R2_PREFIX)
+    R2_BUCKET: "egs-acdc"         # prod bucket — MUST match env.production r2_buckets binding (must exist in R2)
+    WORKER_BASE_URL: "https://acdc.eastgate-software.com"
+  environment:
+    name: production
+    url: "https://acdc.eastgate-software.com"
+  script:
+    - npm run deploy:prod           # build -> upload(delivery/) -> wrangler deploy --env production

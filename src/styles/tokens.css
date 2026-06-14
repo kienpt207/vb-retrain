@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --ink-900: #1B1B1F;
+  --ink-700: #3A3A36;
+  --ink-500: #76767C;
+  --ink-400: #A9A9A4;
+  --line-700: #C2C2BD;
+  --line-500: #E8E8E5;
+  --fill-200: #EFEFEC;
+  --surface-app: #FAFAF9;
+  --surface-card: #FFFFFF;
+  --page-bg: #EDEDEB;
+  --accent-600: #3056D3;
+  --accent-700: #24429E;
+  --accent-400: #5B7BD6;
+  --accent-steel: #8A93A8;
+  --series-neutral: #D2D2CD;
+  --accent-tint: #F4F6FD;
+  --accent-tint-2: #E2E8F7;
+  --accent-select: #D6E0F5;
+
+  /* Fonts */
+  --font-display: 'Epilogue', sans-serif;
+  --font-body: 'Work Sans', sans-serif;
+
+  /* Radius */
+  --radius-pill: 999px;
+  --radius-card: 18px;
+  --radius-modal: 16px;
+  --radius-control: 12px;
+  --radius-input: 10px;
+  --radius-circle: 50%;
+
+  /* Shadows */
+  --shadow-frame: 0 1px 3px rgba(20,20,25,.08), 0 24px 60px rgba(20,20,25,.12);
+  --shadow-popup: 0 16px 50px rgba(20,20,25,.28);
+  --shadow-modal: 0 20px 60px rgba(20,20,25,.32);
+  --shadow-fab: 0 8px 24px rgba(48,86,211,.42);
+}
+
+@keyframes bloomIn {
+  0% { transform: scale(0.97); }
+  55% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tended {
+  0% { background: #EFEFEC; }
+  100% { background: #FFFFFF; }
+}

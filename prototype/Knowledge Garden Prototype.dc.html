@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #EDEDEB; }
+  ::selection { background: #D6E0F5; }
+  input::placeholder { color: #A9A9A4; }
+  input:focus { outline: none; }
+  @keyframes bloomIn { 0% { transform: scale(0.97); } 55% { transform: scale(1.015); } 100% { transform: scale(1); } }
+  @keyframes tended { 0% { background: #EFEFEC; } 100% { background: #FFFFFF; } }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #FAFAF9; font-family: 'Work Sans', sans-serif">
+<div style="width: 100%; min-height: 100vh; background: #FAFAF9">
+
+  <!-- ===================== NAV ===================== -->
+  <div style="position: sticky; top: 0; z-index: 50; background: #FAFAF9; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; border-bottom: 1px solid #E8E8E5">
+    <div style="display: flex; align-items: center; gap: 10px; cursor: pointer" onClick="{{ goGarden }}">
+      <div style="width: 16px; height: 16px; background: #76767C; border-radius: 0 50% 0 50%; transform: rotate(45deg)"></div>
+      <div style="font-family: 'Epilogue', sans-serif; font-size: 21px; font-weight: 700; color: #1B1B1F">Retain</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <div style="{{ navGarden }}" onClick="{{ goGarden }}">Overview</div>
+      <div style="{{ navLibrary }}" onClick="{{ goLibrary }}">Library</div>
+      <div style="{{ navFeed }}" onClick="{{ goFeed }}">Feed</div>
+      <div style="{{ navDigest }}" onClick="{{ goDigest }}">Digests</div>
+      <div style="{{ navAsk }}" onClick="{{ goAsk }}">Ask</div>
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: #3056D3; color: #1B1B1F; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; margin-left: 10px">L</div>
+    </div>
+  </div>
+
+  <!-- ===================== GARDEN ===================== -->
+  <sc-if value="{{ isGarden }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Overview — dashboard" style="padding: 40px 48px 60px">
+    <h1 style="font-family: 'Epilogue', sans-serif; font-size: 36px; font-weight: 700; color: #1B1B1F; margin: 0">Overview</h1>
+    <p style="font-size: 16px; color: #76767C; margin: 10px 0 0">{{ gardenSubtitle }}</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px">
+      <sc-for list="{{ beds }}" as="bed" hint-placeholder-count="5">
+        <div style="background: #FFFFFF; border-radius: 18px; padding: 24px 26px; border: 1px solid #E8E8E5; cursor: pointer" style-hover="border-color: #C2C2BD" onClick="{{ bed.onClick }}">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+            <div style="font-family: 'Epilogue', sans-serif; font-size: 17px; font-weight: 600; color: #1B1B1F; line-height: 1.3">{{ bed.title }}</div>
+            <div style="{{ bed.statusStyle }}">{{ bed.status }}</div>
+          </div>
+          <div style="font-size: 13px; color: #76767C; margin-top: 6px">{{ bed.meta }}</div>
+          <div style="display: flex; gap: 5px; margin-top: 16px">
+            <sc-for list="{{ bed.dots }}" as="d" hint-placeholder-count="10">
+              <div style="width: 11px; height: 11px; border-radius: 50%; background: {{ d }}"></div>
+            </sc-for>
+          </div>
+          <div style="font-size: 12.5px; color: #76767C; margin-top: 10px">{{ bed.footer }}</div>
+        </div>
+      </sc-for>
+      <div onClick="{{ openAdd }}" style="border: 1.5px dashed #C2C2BD; border-radius: 18px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer" style-hover="background: #EFEFEC">
+        <div style="font-size: 22px; color: #76767C; line-height: 1">+</div>
+        <div style="font-size: 14px; font-weight: 600; color: #76767C">New collection</div>
+        <div style="font-size: 12.5px; color: #76767C">PDFs, articles, notes</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 470px; gap: 18px; margin-top: 18px; align-items: start">
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 26px 30px; border: 1px solid #E8E8E5">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-family: 'Epilogue', sans-serif; font-size: 17px; font-weight: 600; color: #1B1B1F">Knowledge import trends</div>
+          <div style="font-size: 13px; color: #76767C">items added per month, by category</div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 20px; height: 168px; margin-top: 22px">
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+            <div style="height: 6px; background: #C2C2BD; border-radius: 5px 5px 0 0"></div>
+            <div style="height: 6px; background: #A9A9A4"></div>
+            <div style="height: 6px; background: #8A93A8"></div>
+            <div style="height: 8px; background: #5B7BD6"></div>
+            <div style="height: 10px; background: #3056D3"></div>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+            <div style="height: 6px; background: #C2C2BD; border-radius: 5px 5px 0 0"></div>
+            <div style="height: 8px; background: #A9A9A4"></div>
+            <div style="height: 6px; background: #8A93A8"></div>
+            <div style="height: 10px; background: #5B7BD6"></div>
+            <div style="height: 12px; background: #3056D3"></div>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+            <div style="height: 8px; background: #C2C2BD; border-radius: 5px 5px 0 0"></div>
+            <div style="height: 8px; background: #A9A9A4"></div>
+            <div style="height: 8px; background: #8A93A8"></div>
+            <div style="height: 12px; background: #5B7BD6"></div>
+            <div style="height: 14px; background: #3056D3"></div>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+            <div style="height: 8px; background: #C2C2BD; border-radius: 5px 5px 0 0"></div>
+            <div style="height: 8px; background: #A9A9A4"></div>
+            <div style="height: 10px; background: #8A93A8"></div>
+            <div style="height: 14px; background: #5B7BD6"></div>
+            <div style="height: 16px; background: #3056D3"></div>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+            <div style="height: 8px; background: #C2C2BD; border-radius: 5px 5px 0 0"></div>
+            <div style="height: 10px; background: #A9A9A4"></div>
+            <div style="height: 12px; background: #8A93A8"></div>
+            <div style="height: 16px; background: #5B7BD6"></div>
+            <div style="height: 18px; background: #3056D3"></div>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+            <div style="height: 8px; background: #C2C2BD; border-radius: 5px 5px 0 0"></div>
+            <div style="height: 10px; background: #A9A9A4"></div>
+            <div style="height: 14px; background: #8A93A8"></div>
+            <div style="height: 18px; background: #5B7BD6"></div>
+            <div style="height: 22px; background: #3056D3"></div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 20px; margin-top: 8px">
+          <div style="flex: 1; font-size: 11px; color: #A9A9A4; text-align: center">Jan</div>
+          <div style="flex: 1; font-size: 11px; color: #A9A9A4; text-align: center">Feb</div>
+          <div style="flex: 1; font-size: 11px; color: #A9A9A4; text-align: center">Mar</div>
+          <div style="flex: 1; font-size: 11px; color: #A9A9A4; text-align: center">Apr</div>
+          <div style="flex: 1; font-size: 11px; color: #A9A9A4; text-align: center">May</div>
+          <div style="flex: 1; font-size: 11px; color: #3056D3; font-weight: 600; text-align: center">Jun</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 18px">
+          <div style="display: flex; align-items: center; gap: 7px"><div style="width: 10px; height: 10px; border-radius: 3px; background: #3056D3"></div><div style="font-size: 12px; color: #76767C">The Craft of the Essay</div></div>
+          <div style="display: flex; align-items: center; gap: 7px"><div style="width: 10px; height: 10px; border-radius: 3px; background: #5B7BD6"></div><div style="font-size: 12px; color: #76767C">Memory &amp; Attention</div></div>
+          <div style="display: flex; align-items: center; gap: 7px"><div style="width: 10px; height: 10px; border-radius: 3px; background: #8A93A8"></div><div style="font-size: 12px; color: #76767C">Văn hóa &amp; Lịch sử VN</div></div>
+          <div style="display: flex; align-items: center; gap: 7px"><div style="width: 10px; height: 10px; border-radius: 3px; background: #A9A9A4"></div><div style="font-size: 12px; color: #76767C">Behavioral Economics</div></div>
+          <div style="display: flex; align-items: center; gap: 7px"><div style="width: 10px; height: 10px; border-radius: 3px; background: #C2C2BD"></div><div style="font-size: 12px; color: #76767C">Climate &amp; Energy</div></div>
+        </div>
+
+        <div style="height: 1px; background: #E8E8E5; margin: 24px 0"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-family: 'Epilogue', sans-serif; font-size: 17px; font-weight: 600; color: #1B1B1F">Knowledge by category</div>
+          <div style="font-size: 13px; color: #76767C">93 items across 5 categories</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 18px">
+          <div style="display: flex; flex-direction: column; gap: 7px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <div style="font-size: 13.5px; color: #1B1B1F">The Craft of the Essay</div>
+              <div style="font-size: 12.5px; font-weight: 600; color: #76767C">31</div>
+            </div>
+            <div style="height: 10px; background: #EFEFEC; border-radius: 999px"><div style="width: 100%; height: 10px; background: #3056D3; border-radius: 999px"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 7px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <div style="font-size: 13.5px; color: #1B1B1F">Memory &amp; Attention</div>
+              <div style="font-size: 12.5px; font-weight: 600; color: #76767C">24</div>
+            </div>
+            <div style="height: 10px; background: #EFEFEC; border-radius: 999px"><div style="width: 77%; height: 10px; background: #5B7BD6; border-radius: 999px"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 7px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <div style="font-size: 13.5px; color: #1B1B1F">Văn hóa &amp; Lịch sử Việt Nam</div>
+              <div style="font-size: 12.5px; font-weight: 600; color: #76767C">17</div>
+            </div>
+            <div style="height: 10px; background: #EFEFEC; border-radius: 999px"><div style="width: 55%; height: 10px; background: #8A93A8; border-radius: 999px"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 7px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <div style="font-size: 13.5px; color: #1B1B1F">Behavioral Economics</div>
+              <div style="font-size: 12.5px; font-weight: 600; color: #76767C">12</div>
+            </div>
+            <div style="height: 10px; background: #EFEFEC; border-radius: 999px"><div style="width: 39%; height: 10px; background: #A9A9A4; border-radius: 999px"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 7px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <div style="font-size: 13.5px; color: #1B1B1F">Climate &amp; Energy</div>
+              <div style="font-size: 12.5px; font-weight: 600; color: #76767C">9</div>
+            </div>
+            <div style="height: 10px; background: #EFEFEC; border-radius: 999px"><div style="width: 29%; height: 10px; background: #C2C2BD; border-radius: 999px"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 26px 30px; border: 1px solid #E8E8E5">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-family: 'Epilogue', sans-serif; font-size: 17px; font-weight: 600; color: #1B1B1F">{{ wiltingHeading }}</div>
+          <div style="{{ waterAllStyle }}" onClick="{{ waterAll }}">{{ waterAllText }}</div>
+        </div>
+        <div style="display: flex; flex-direction: column; margin-top: 8px">
+          <sc-for list="{{ wilting }}" as="w" hint-placeholder-count="5">
+            <div style="{{ w.rowStyle }}">
+              <div style="{{ w.diamondStyle }}"></div>
+              <div style="{{ w.titleStyle }}">{{ w.title }}</div>
+              <div style="{{ w.daysStyle }}">{{ w.daysLabel }}</div>
+              <div style="{{ w.btnStyle }}" onClick="{{ w.onRevive }}">{{ w.btnText }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== DIGEST ===================== -->
+  <sc-if value="{{ isDigest }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Digest — weekly recap" style="padding: 6px 0 0">
+    <div style="width: 600px; margin: 0 auto; padding: 52px 0 76px">
+      <div style="display: flex; align-items: center; gap: 10px; justify-content: center">
+        <div style="width: 14px; height: 14px; background: #76767C; border-radius: 0 50% 0 50%; transform: rotate(45deg)"></div>
+        <div style="font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 700; color: #1B1B1F">Retain</div>
+      </div>
+      <div style="text-align: center; font-size: 13px; color: #76767C; margin-top: 8px">Weekly recap · June 1–7, 2026 · 4 min read</div>
+      <h1 style="font-family: 'Epilogue', sans-serif; font-size: 32px; font-weight: 700; color: #1B1B1F; text-align: center; margin: 22px 0 0; line-height: 1.3">Two threads, one<br>pattern this week</h1>
+      <p style="font-size: 15.5px; line-height: 1.7; color: #3A3A36; margin: 26px 0 0">Seven pieces entered your library this week. Two threads dominated — both circling how memory gets made, and how it is managed.</p>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 28px 32px; margin-top: 30px; border: 1px solid #E8E8E5">
+        <div style="font-size: 12px; font-weight: 700; color: #3056D3; background: #EFEFEC; border-radius: 999px; padding: 5px 12px; letter-spacing: 0.06em; display: inline-block">01 · SYNTHESIS</div>
+        <h2 style="font-family: 'Epilogue', sans-serif; font-size: 21px; font-weight: 600; color: #1B1B1F; margin: 14px 0 0">Retrieval beats re-reading</h2>
+        <p style="font-size: 15px; line-height: 1.7; color: #3A3A36; margin: 10px 0 0">Pulling an idea from memory strengthens it far more than re-exposure. Highlights feel familiar but stay unproducible — and your own June 3 note proposed the fix: draft from memory first, then check the source.</p>
+        <div style="font-size: 13px; color: #76767C; margin-top: 12px">From <i>Make It Stick</i> ch. 4 · "The Testing Effect" (Bjork) · your note, June 3</div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 28px 32px; margin-top: 14px; border: 1px solid #E8E8E5">
+        <div style="font-size: 12px; font-weight: 700; color: #3056D3; background: #EFEFEC; border-radius: 999px; padding: 5px 12px; letter-spacing: 0.06em; display: inline-block">02 · SYNTHESIS</div>
+        <h2 style="font-family: 'Epilogue', sans-serif; font-size: 21px; font-weight: 600; color: #1B1B1F; margin: 14px 0 0">Ký ức tập thể và nghề báo</h2>
+        <p style="font-size: 15px; line-height: 1.7; color: #3A3A36; margin: 10px 0 0">Ký ức tập thể không được lưu giữ mà được <i>biên tập</i>: báo chí chọn điều gì được nhắc lại, và mỗi lần nhắc lại viết lại chính sự kiện. Trí nhớ cá nhân của bạn cũng vận hành như một tòa soạn.</p>
+        <div style="font-size: 13px; color: #76767C; margin-top: 12px">Từ "Báo chí và ký ức tập thể" (Tia Sáng) · "Báo Tết Sài Gòn trước 1975"</div>
+      </div>
+
+      <div style="margin-top: 40px; text-align: center">
+        <div style="font-family: 'Epilogue', sans-serif; font-size: 21px; font-weight: 600; color: #1B1B1F">Resurfaced — fading from memory</div>
+        <div style="font-size: 14px; color: #76767C; margin-top: 6px">Two ideas you haven't reviewed in over a month.</div>
+      </div>
+      <sc-for list="{{ digestWilting }}" as="w" hint-placeholder-count="2">
+        <div style="{{ w.cardStyle }}">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div style="{{ w.diamondStyle }}"></div>
+            <div style="{{ w.tagStyle }}">{{ w.tag }}</div>
+          </div>
+          <div style="{{ w.titleStyle }}">{{ w.title }}</div>
+          <p style="font-size: 14.5px; line-height: 1.65; color: #3A3A36; margin: 8px 0 0">{{ w.body }}</p>
+          <div style="{{ w.btnStyle }}" onClick="{{ w.onRevive }}">{{ w.btnText }}</div>
+        </div>
+      </sc-for>
+
+      <div style="margin-top: 44px; text-align: center">
+        <div style="font-family: 'Epilogue', sans-serif; font-size: 21px; font-weight: 600; color: #1B1B1F">Three questions — one click each</div>
+        <div style="font-size: 14px; color: #76767C; margin-top: 6px">One click each. The answer reveals instantly.</div>
+      </div>
+      <sc-for list="{{ questions }}" as="q" hint-placeholder-count="3">
+        <div style="background: #FFFFFF; border-radius: 18px; padding: 26px 30px; margin-top: 16px; border: 1px solid #E8E8E5">
+          <div style="font-size: 15.5px; font-weight: 600; color: #1B1B1F; line-height: 1.5">{{ q.prompt }}</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px">
+            <sc-for list="{{ q.options }}" as="opt" hint-placeholder-count="3">
+              <div style="{{ opt.rowStyle }}" onClick="{{ opt.onClick }}">
+                <sc-if value="{{ opt.showDiamond }}" hint-placeholder-val="{{ false }}">
+                  <div style="{{ opt.diamondStyle }}"></div>
+                </sc-if>
+                <div style="{{ opt.textStyle }}">{{ opt.text }}</div>
+                <sc-if value="{{ opt.showBadge }}" hint-placeholder-val="{{ false }}">
+                  <div style="{{ opt.badgeStyle }}">{{ opt.badgeText }}</div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ q.answered }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 13.5px; color: #76767C; margin-top: 12px; line-height: 1.6">{{ q.explain }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <div style="text-align: center; margin-top: 48px; padding-top: 28px; border-top: 1px solid #E8E8E5">
+        <div style="font-size: 13.5px; color: #76767C; line-height: 1.8">You read 7 pieces this week. Recall on this digest feeds next week's schedule.</div>
+        <div style="display: inline-flex; gap: 10px; margin-top: 18px">
+          <div style="font-size: 13.5px; font-weight: 600; color: #FAFAF9; background: #3056D3; border-radius: 999px; padding: 10px 22px; cursor: pointer" style-hover="background: #24429E" onClick="{{ goAsk }}">Ask a follow-up →</div>
+          <div style="font-size: 13.5px; font-weight: 600; color: #3056D3; background: #EFEFEC; border-radius: 999px; padding: 10px 22px; cursor: pointer" style-hover="background: #E2E8F7" onClick="{{ goGarden }}">Back to overview</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== ASK ===================== -->
+  <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Ask — corpus chat" style="padding: 6px 0 0">
+    <div style="display: flex; gap: 28px; max-width: 1060px; margin: 0 auto; padding: 32px 48px 52px; min-height: 640px">
+      <div style="width: 234px; flex-shrink: 0; display: flex; flex-direction: column">
+        <div onClick="{{ newConv }}" style="font-size: 13.5px; font-weight: 600; color: #FAFAF9; background: #3056D3; border-radius: 10px; padding: 11px 16px; cursor: pointer; text-align: center" style-hover="background: #24429E">+ New conversation</div>
+        <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #76767C; font-weight: 700; margin-top: 24px">Recent</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+          <sc-for list="{{ conversations }}" as="cv" hint-placeholder-count="3">
+            <div style="{{ cv.style }}" onClick="{{ cv.onClick }}">
+              <div style="font-size: 13.5px; font-weight: 600; color: #1B1B1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ cv.title }}</div>
+              <div style="font-size: 12px; color: #76767C; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ cv.preview }}</div>
+              <div style="font-size: 11px; color: #A9A9A4; margin-top: 6px">{{ cv.when }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+        <h1 style="font-family: 'Epilogue', sans-serif; font-size: 26px; font-weight: 700; color: #1B1B1F; margin: 0">Ask</h1>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px">
+          <div style="font-size: 13px; color: #76767C">Scope:</div>
+        <sc-if value="{{ hasScopes }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ scopes }}" as="s" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E8E8E5; border-radius: 999px; padding: 6px 8px 6px 14px">
+              <div style="width: 9px; height: 9px; border-radius: 0 50% 0 50%; transform: rotate(45deg); background: #76767C"></div>
+              <span style="font-size: 13px; font-weight: 600; color: #1B1B1F">{{ s.name }}</span>
+              <span style="width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #76767C; cursor: pointer; background: #EFEFEC" style-hover="background: #E2E8F7; color: #3056D3" onClick="{{ s.onRemove }}">×</span>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noScopes }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; font-style: italic; color: #A9A9A4">all collections (none selected)</span>
+        </sc-if>
+      </div>
+
+      <div style="margin-top: 18px; flex: 1">
+        <sc-if value="{{ noChat }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; padding: 64px 20px">
+            <div style="width: 48px; height: 48px; border-radius: 50%; background: #F4F6FD; color: #3056D3; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto">✦</div>
+            <div style="font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 600; color: #1B1B1F; margin-top: 14px">Start a new conversation</div>
+            <div style="font-size: 14px; color: #76767C; margin-top: 6px; line-height: 1.6">Ask anything about the collections in scope.<br>Answers are grounded only in your Library.</div>
+          </div>
+        </sc-if>
+        <sc-for list="{{ chat }}" as="m" hint-placeholder-count="4">
+          <div style="{{ m.wrapStyle }}">
+            <div style="{{ m.bubbleStyle }}">
+              <sc-if value="{{ m.you }}" hint-placeholder-val="{{ true }}">
+                <span>{{ m.text }}</span>
+              </sc-if>
+              <sc-if value="{{ m.showSources }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <p style="{{ m.textStyle }}">{{ m.text }}</p>
+                  <div style="border-top: 1px solid #E8E8E5; margin-top: 16px; padding-top: 14px; display: flex; flex-direction: column; gap: 7px">
+                    <sc-for list="{{ m.sources }}" as="src" hint-placeholder-count="3">
+                      <div style="display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; color: #76767C">
+                        <div style="display: inline-flex; align-items: center; gap: 5px; background: #EFEFEC; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; color: #3056D3">●&nbsp;{{ src.n }}</div>
+                        <div style="flex: 1; color: #1B1B1F">{{ src.label }}</div>
+                        <div style="font-weight: 600; color: #3056D3; cursor: pointer">Open</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top: 28px; display: flex; gap: 12px; align-items: center">
+        <input value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="Ask across your collections in scope…" style="flex: 1; background: #FFFFFF; border: 1px solid #E8E8E5; border-radius: 999px; padding: 15px 22px; font-family: 'Work Sans', sans-serif; font-size: 14.5px; color: #1B1B1F" />
+        <div style="width: 50px; height: 50px; border-radius: 50%; background: #3056D3; display: flex; align-items: center; justify-content: center; color: #FAFAF9; font-size: 18px; cursor: pointer; flex-shrink: 0" style-hover="background: #24429E" onClick="{{ send }}">→</div>
+      </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== LIBRARY ===================== -->
+  <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Library — knowledge by category" style="padding: 40px 48px 60px">
+    <sc-if value="{{ libraryListClosed }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end">
+      <div>
+        <h1 style="font-family: 'Epilogue', sans-serif; font-size: 36px; font-weight: 700; color: #1B1B1F; margin: 0">Library</h1>
+        <p style="font-size: 16px; color: #76767C; margin: 10px 0 0">All your knowledge, arranged by category · 93 items</p>
+      </div>
+      <div style="font-size: 13.5px; font-weight: 600; color: #3056D3; cursor: pointer" onClick="{{ openAdd }}">+ Add knowledge</div>
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-top: 26px; flex-wrap: wrap">
+      <sc-for list="{{ libFilters }}" as="f" hint-placeholder-count="6">
+        <div style="{{ f.style }}" onClick="{{ f.onClick }}">{{ f.label }}</div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 34px; margin-top: 30px">
+      <sc-for list="{{ libGroups }}" as="g" hint-placeholder-count="5">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #E8E8E5; padding-bottom: 10px">
+            <div style="font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 600; color: #1B1B1F">{{ g.name }}</div>
+            <div style="font-size: 13px; color: #76767C">{{ g.count }}</div>
+          </div>
+          <div style="display: flex; flex-direction: column">
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 14px; padding: 15px 8px; border-bottom: 1px solid #EFEFEC; border-radius: 6px; cursor: pointer" style-hover="background: #FAFAF9" onClick="{{ it.onOpen }}">
+                <div style="{{ it.dotStyle }}"></div>
+                <div style="flex: 1">
+                  <div style="font-size: 15px; font-weight: 500; color: #1B1B1F">{{ it.title }}</div>
+                  <div style="font-size: 12.5px; color: #76767C; margin-top: 3px">{{ it.meta }}</div>
+                </div>
+                <div style="{{ it.recallStyle }}">{{ it.recallLabel }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ knowledgeOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 720px; margin: 0 auto">
+      <div style="font-size: 13px; font-weight: 600; color: #3056D3; cursor: pointer" style-hover="color: #24429E" onClick="{{ closeKnowledge }}">← Back to Library</div>
+      <div style="display: flex; align-items: center; gap: 12px; margin-top: 22px">
+        <div style="{{ knowledgeView.statusStyle }}">{{ knowledgeView.statusLabel }}</div>
+        <div style="font-size: 12.5px; font-weight: 600; color: #76767C">{{ knowledgeView.collection }}</div>
+      </div>
+      <h1 style="font-family: 'Epilogue', sans-serif; font-size: 32px; font-weight: 700; color: #1B1B1F; margin: 14px 0 0; line-height: 1.25">{{ knowledgeView.title }}</h1>
+      <div style="font-size: 13.5px; color: #76767C; margin-top: 10px">{{ knowledgeView.metaLine }}</div>
+
+      <div style="background: #FFFFFF; border: 1px solid #E8E8E5; border-radius: 14px; padding: 22px 26px; margin-top: 24px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #76767C; font-weight: 700">Recall strength</div>
+          <div style="font-size: 13px; font-weight: 600; color: #1B1B1F">{{ knowledgeView.recallLabel }}</div>
+        </div>
+        <div style="height: 10px; background: #EFEFEC; border-radius: 999px; margin-top: 12px"><div style="{{ knowledgeView.meterStyle }}"></div></div>
+        <div style="font-size: 13px; color: #76767C; margin-top: 12px">{{ knowledgeView.nextReview }}</div>
+      </div>
+
+      <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #76767C; font-weight: 700; margin-top: 28px">Your saved summary</div>
+      <p style="font-size: 16.5px; line-height: 1.78; color: #3A3A36; margin: 12px 0 0">{{ knowledgeView.summary }}</p>
+
+      <div style="display: flex; align-items: center; gap: 16px; margin-top: 28px; border-top: 1px solid #E8E8E5; padding-top: 22px">
+        <div style="font-size: 14px; font-weight: 600; color: #FAFAF9; background: #3056D3; border-radius: 999px; padding: 11px 22px; cursor: pointer" style-hover="background: #24429E" onClick="{{ knowledgeView.onReview }}">Review now</div>
+        <div style="font-size: 14px; font-weight: 600; color: #3056D3; cursor: pointer" onClick="{{ knowledgeView.onAsk }}">Ask about this →</div>
+        <div style="font-size: 13.5px; font-weight: 600; color: #76767C; cursor: pointer">Open source</div>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- ===================== FEED ===================== -->
+  <sc-if value="{{ isFeed }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Feed — related reading" style="padding: 40px 48px 60px">
+    <sc-if value="{{ articleClosed }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <h1 style="font-family: 'Epilogue', sans-serif; font-size: 36px; font-weight: 700; color: #1B1B1F; margin: 0">Feed</h1>
+      <p style="font-size: 16px; color: #76767C; margin: 10px 0 0">New articles, news, and topics — matched to what's in your Library.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px">
+      <sc-for list="{{ feed }}" as="a" hint-placeholder-count="6">
+        <div onClick="{{ a.onOpen }}" style="background: #FFFFFF; border: 1px solid #E8E8E5; border-radius: 18px; padding: 24px 26px; display: flex; flex-direction: column; cursor: pointer" style-hover="border-color: #C2C2BD">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <div style="font-size: 12.5px; font-weight: 600; color: #76767C">{{ a.pub }} · {{ a.date }}</div>
+            <div style="{{ a.relStyle }}">{{ a.relatedTo }}</div>
+          </div>
+          <div style="font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 600; color: #1B1B1F; margin-top: 12px; line-height: 1.35">{{ a.title }}</div>
+          <p style="font-size: 14px; line-height: 1.6; color: #3A3A36; margin: 10px 0 0">{{ a.blurb }}</p>
+          <div style="font-size: 12.5px; font-style: italic; color: #76767C; margin-top: 12px">{{ a.why }}</div>
+          <div style="display: flex; align-items: center; gap: 14px; margin-top: 18px">
+            <div style="{{ a.saveStyle }}" onClick="{{ a.onSave }}">{{ a.saveText }}</div>
+            <div style="font-size: 13px; font-weight: 600; color: #3056D3; cursor: pointer" onClick="{{ a.onOpen }}">Read →</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ articleOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 680px; margin: 0 auto">
+      <div style="font-size: 13px; font-weight: 600; color: #3056D3; cursor: pointer" style-hover="color: #24429E" onClick="{{ closeArticle }}">← Back to Feed</div>
+      <div style="display: flex; align-items: center; gap: 12px; margin-top: 22px">
+        <div style="{{ feedView.relStyle }}">{{ feedView.relatedTo }}</div>
+        <div style="font-size: 12.5px; font-weight: 600; color: #76767C">{{ feedView.pub }} · {{ feedView.date }}</div>
+      </div>
+      <h1 style="font-family: 'Epilogue', sans-serif; font-size: 32px; font-weight: 700; color: #1B1B1F; margin: 14px 0 0; line-height: 1.25">{{ feedView.title }}</h1>
+      <div style="font-size: 13.5px; color: #76767C; font-style: italic; margin-top: 14px; border-bottom: 1px solid #E8E8E5; padding-bottom: 20px">{{ feedView.why }}</div>
+      <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 24px">
+        <sc-for list="{{ feedView.body }}" as="para" hint-placeholder-count="4">
+          <p style="font-size: 16.5px; line-height: 1.78; color: #3A3A36; margin: 0">{{ para }}</p>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; margin-top: 30px; border-top: 1px solid #E8E8E5; padding-top: 22px">
+        <div style="{{ feedView.saveStyle }}" onClick="{{ feedView.onSave }}">{{ feedView.saveText }}</div>
+        <div style="font-size: 13.5px; font-weight: 600; color: #3056D3; cursor: pointer">Read original →</div>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- ===================== ADD KNOWLEDGE MODAL ===================== -->
+  <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeAdd }}" style="position: fixed; inset: 0; background: rgba(20,20,25,0.45); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 24px">
+    <div onClick="{{ stop }}" style="width: 540px; max-width: 100%; background: #FAFAF9; border-radius: 18px; box-shadow: 0 20px 60px rgba(20,20,25,0.32); overflow: hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 26px; border-bottom: 1px solid #E8E8E5">
+        <div style="font-family: 'Epilogue', sans-serif; font-size: 17px; font-weight: 700; color: #1B1B1F">Add knowledge</div>
+        <div onClick="{{ closeAdd }}" style="width: 30px; height: 30px; border-radius: 50%; background: #EFEFEC; color: #76767C; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer" style-hover="background: #E8E8E5">×</div>
+      </div>
+
+      <sc-if value="{{ addStep1 }}" hint-placeholder-val="{{ true }}">
+      <div style="padding: 22px 26px 26px">
+        <div style="font-size: 13px; color: #76767C; margin-bottom: 16px">What would you like to add?</div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div onClick="{{ pickPdf }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid #E8E8E5; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; cursor: pointer" style-hover="border-color: #3056D3; background: #F4F6FD">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFEFEC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #76767C; flex-shrink: 0">PDF</div>
+            <div style="flex: 1"><div style="font-size: 15px; font-weight: 600; color: #1B1B1F">Upload a PDF</div><div style="font-size: 13px; color: #76767C; margin-top: 2px">A paper, book chapter, or saved article</div></div>
+            <div style="color: #A9A9A4; font-size: 18px">→</div>
+          </div>
+          <div onClick="{{ pickUrl }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid #E8E8E5; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; cursor: pointer" style-hover="border-color: #3056D3; background: #F4F6FD">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFEFEC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #76767C; flex-shrink: 0">URL</div>
+            <div style="flex: 1"><div style="font-size: 15px; font-weight: 600; color: #1B1B1F">Add from a URL</div><div style="font-size: 13px; color: #76767C; margin-top: 2px">Paste a link to an article or post</div></div>
+            <div style="color: #A9A9A4; font-size: 18px">→</div>
+          </div>
+          <div onClick="{{ pickNote }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid #E8E8E5; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; cursor: pointer" style-hover="border-color: #3056D3; background: #F4F6FD">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFEFEC; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: #76767C; flex-shrink: 0">✎</div>
+            <div style="flex: 1"><div style="font-size: 15px; font-weight: 600; color: #1B1B1F">Write a note</div><div style="font-size: 13px; color: #76767C; margin-top: 2px">Jot an idea or summary in your own words</div></div>
+            <div style="color: #A9A9A4; font-size: 18px">→</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; margin: 4px 0"><div style="flex: 1; height: 1px; background: #E8E8E5"></div><div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9A9A4; font-weight: 700">Or import from</div><div style="flex: 1; height: 1px; background: #E8E8E5"></div></div>
+          <div onClick="{{ pickNotion }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid #E8E8E5; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; cursor: pointer" style-hover="border-color: #3056D3; background: #F4F6FD">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFEFEC; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #1B1B1F; flex-shrink: 0">N</div>
+            <div style="flex: 1"><div style="font-size: 15px; font-weight: 600; color: #1B1B1F">Import from Notion</div><div style="font-size: 13px; color: #76767C; margin-top: 2px">Pull pages and databases from your workspace</div></div>
+            <div style="color: #A9A9A4; font-size: 18px">→</div>
+          </div>
+          <div onClick="{{ pickNb }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid #E8E8E5; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; cursor: pointer" style-hover="border-color: #3056D3; background: #F4F6FD">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFEFEC; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #1B1B1F; flex-shrink: 0">LM</div>
+            <div style="flex: 1"><div style="font-size: 15px; font-weight: 600; color: #1B1B1F">Import from NotebookLM</div><div style="font-size: 13px; color: #76767C; margin-top: 2px">Bring in notebooks and their sources</div></div>
+            <div style="color: #A9A9A4; font-size: 18px">→</div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ addStep2 }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 18px 26px 26px">
+        <div onClick="{{ backToType }}" style="font-size: 13px; font-weight: 600; color: #3056D3; cursor: pointer">← Source type</div>
+        <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #76767C; font-weight: 700; margin-top: 18px">Title</div>
+        <input value="{{ addTitleVal }}" onInput="{{ onAddTitle }}" placeholder="e.g. The testing effect" style="width: 100%; box-sizing: border-box; margin-top: 8px; border: 1px solid #E8E8E5; border-radius: 10px; padding: 12px 14px; font-family: 'Work Sans', sans-serif; font-size: 14.5px; color: #1B1B1F; background: #FFFFFF" />
+        <sc-if value="{{ isPdf }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 14px; border: 1.5px dashed #C2C2BD; border-radius: 12px; padding: 22px; text-align: center; background: #FFFFFF">
+            <div style="font-size: 14px; font-weight: 600; color: #1B1B1F">Drop a PDF here</div>
+            <div style="font-size: 12.5px; color: #76767C; margin-top: 4px">or click to browse — up to 40 MB</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isUrl }}" hint-placeholder-val="{{ false }}">
+          <input placeholder="https://…" style="width: 100%; box-sizing: border-box; margin-top: 14px; border: 1px solid #E8E8E5; border-radius: 10px; padding: 12px 14px; font-family: 'Work Sans', sans-serif; font-size: 14.5px; color: #1B1B1F; background: #FFFFFF" />
+        </sc-if>
+        <sc-if value="{{ isNote }}" hint-placeholder-val="{{ false }}">
+          <textarea placeholder="Write your note…" style="width: 100%; box-sizing: border-box; margin-top: 14px; height: 92px; resize: none; border: 1px solid #E8E8E5; border-radius: 10px; padding: 12px 14px; font-family: 'Work Sans', sans-serif; font-size: 14.5px; color: #1B1B1F; background: #FFFFFF"></textarea>
+        </sc-if>
+        <sc-if value="{{ isNotion }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 14px; border: 1px solid #E8E8E5; border-radius: 12px; padding: 14px 16px; background: #FFFFFF; display: flex; align-items: center; gap: 12px">
+            <div style="width: 34px; height: 34px; border-radius: 8px; background: #EFEFEC; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #1B1B1F; flex-shrink: 0">N</div>
+            <div style="flex: 1"><div style="font-size: 14px; font-weight: 600; color: #1B1B1F">Linh's Notion workspace</div><div style="font-size: 12.5px; color: #76767C; margin-top: 2px">Connected · 3 databases available</div></div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #3056D3; background: #F4F6FD; border-radius: 999px; padding: 4px 11px">Connected</div>
+          </div>
+          <input placeholder="Paste a Notion page or database link" style="width: 100%; box-sizing: border-box; margin-top: 10px; border: 1px solid #E8E8E5; border-radius: 10px; padding: 12px 14px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: #1B1B1F; background: #FFFFFF" />
+        </sc-if>
+        <sc-if value="{{ isNb }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 14px; border: 1px solid #E8E8E5; border-radius: 12px; padding: 14px 16px; background: #FFFFFF; display: flex; align-items: center; gap: 12px">
+            <div style="width: 34px; height: 34px; border-radius: 8px; background: #EFEFEC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #1B1B1F; flex-shrink: 0">LM</div>
+            <div style="flex: 1"><div style="font-size: 14px; font-weight: 600; color: #1B1B1F">NotebookLM · Google account</div><div style="font-size: 12.5px; color: #76767C; margin-top: 2px">Connected · 2 notebooks available</div></div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #3056D3; background: #F4F6FD; border-radius: 999px; padding: 4px 11px">Connected</div>
+          </div>
+          <input placeholder="Paste a NotebookLM notebook link" style="width: 100%; box-sizing: border-box; margin-top: 10px; border: 1px solid #E8E8E5; border-radius: 10px; padding: 12px 14px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: #1B1B1F; background: #FFFFFF" />
+        </sc-if>
+        <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #76767C; font-weight: 700; margin-top: 20px">Add to collection</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px">
+          <sc-for list="{{ addCols }}" as="c" hint-placeholder-count="5">
+            <div style="{{ c.style }}" onClick="{{ c.onClick }}">{{ c.label }}</div>
+          </sc-for>
+        </div>
+        <input value="{{ addNewColVal }}" onInput="{{ onAddNewCol }}" placeholder="…or name a new collection" style="width: 100%; box-sizing: border-box; margin-top: 10px; border: 1px solid #E8E8E5; border-radius: 10px; padding: 11px 14px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: #1B1B1F; background: #FFFFFF" />
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px">
+          <div onClick="{{ closeAdd }}" style="font-size: 14px; font-weight: 600; color: #76767C; background: #EFEFEC; border-radius: 999px; padding: 11px 22px; cursor: pointer">Cancel</div>
+          <div onClick="{{ submitAdd }}" style="{{ addSubmitStyle }}">Add to Library</div>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ addStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 16px 26px 30px; text-align: center">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #F4F6FD; color: #3056D3; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 8px auto 0">✓</div>
+        <div style="font-family: 'Epilogue', sans-serif; font-size: 20px; font-weight: 700; color: #1B1B1F; margin-top: 16px">Added to your Library</div>
+        <div style="font-size: 14.5px; color: #3A3A36; margin-top: 8px; line-height: 1.6">“{{ addedTitle }}” is now in <b style="color: #1B1B1F">{{ addedCol }}</b>. It'll appear on your spaced-review schedule and in your next recap.</div>
+        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 22px">
+          <div onClick="{{ addAnother }}" style="font-size: 14px; font-weight: 600; color: #76767C; background: #EFEFEC; border-radius: 999px; padding: 11px 22px; cursor: pointer">Add another</div>
+          <div onClick="{{ viewInLibrary }}" style="font-size: 14px; font-weight: 600; color: #FAFAF9; background: #3056D3; border-radius: 999px; padding: 11px 22px; cursor: pointer">View in Library</div>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== CHAT BUBBLE + POPUP ===================== -->
+  <sc-if value="{{ notAsk }}" hint-placeholder-val="{{ true }}">
+  <div onClick="{{ togglePopup }}" style="position: fixed; right: 28px; bottom: 28px; width: 56px; height: 56px; border-radius: 50%; background: #3056D3; color: #FAFAF9; display: flex; align-items: center; justify-content: center; font-size: 23px; cursor: pointer; box-shadow: 0 8px 24px rgba(48,86,211,0.42); z-index: 55" style-hover="background: #24429E">✦</div>
+  </sc-if>
+
+  <sc-if value="{{ isPopupOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; right: 28px; bottom: 96px; width: 380px; max-width: calc(100vw - 40px); height: 520px; max-height: calc(100vh - 130px); background: #FAFAF9; border: 1px solid #E8E8E5; border-radius: 16px; box-shadow: 0 16px 50px rgba(20,20,25,0.28); z-index: 56; display: flex; flex-direction: column; overflow: hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #E8E8E5">
+      <div style="font-family: 'Epilogue', sans-serif; font-size: 15px; font-weight: 700; color: #1B1B1F">Ask Retain</div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div onClick="{{ newConv }}" style="font-size: 12.5px; font-weight: 600; color: #3056D3; cursor: pointer">+ New</div>
+        <div onClick="{{ togglePopup }}" style="width: 26px; height: 26px; border-radius: 50%; background: #EFEFEC; color: #76767C; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer" style-hover="background: #E8E8E5">×</div>
+      </div>
+    </div>
+    <div style="flex: 1; overflow-y: auto; overflow-x: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <sc-if value="{{ noChat }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align: center; color: #76767C; font-size: 13.5px; padding: 36px 12px; line-height: 1.6">Ask anything about your Library.<br>Answers are grounded only in your sources.</div>
+      </sc-if>
+      <sc-for list="{{ chat }}" as="m" hint-placeholder-count="3">
+        <div style="{{ m.popWrap }}"><div style="{{ m.popBubble }}">{{ m.text }}</div></div>
+      </sc-for>
+    </div>
+    <div style="border-top: 1px solid #E8E8E5; padding: 12px 14px; display: flex; gap: 8px; align-items: center">
+      <input value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="Ask…" style="flex: 1; border: 1px solid #E8E8E5; border-radius: 999px; padding: 10px 14px; font-family: 'Work Sans', sans-serif; font-size: 13.5px; color: #1B1B1F; background: #FFFFFF" />
+      <div onClick="{{ send }}" style="width: 38px; height: 38px; border-radius: 50%; background: #3056D3; color: #FAFAF9; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; flex-shrink: 0">→</div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    screen: 'garden',
+    libFilter: 'all',
+    saved: {},
+    openArticle: null,
+    openKnowledge: null,
+    added: [],
+    addOpen: false,
+    addStep: 1,
+    addType: null,
+    addTitle: '',
+    addCol: '',
+    addNewCol: '',
+    lastAdded: null,
+    revealed: {},
+    revived: {},
+    scopes: ['Memory & Attention', 'Văn hóa & Lịch sử Việt Nam'],
+    draft: '',
+    activeConv: 'c1',
+    popupOpen: false,
+    chat: [],
+  };
+
+  beds = [
+    { title: 'The Craft of the Essay', status: 'strong', meta: '31 items · reviewed June 9', footer: '87% recall · 6 due',
+      dots: ['#3056D3','#3056D3','#76767C','#76767C','#76767C','#A9A9A4','#A9A9A4','#D2D2CD','#D2D2CD','#EFEFEC'] },
+    { title: 'Memory & Attention', status: 'steady', meta: '24 items · reviewed June 7', footer: '74% recall · 5 due',
+      dots: ['#3056D3','#76767C','#76767C','#A9A9A4','#A9A9A4','#A9A9A4','#D2D2CD','#D2D2CD','#EFEFEC','#EFEFEC'] },
+    { title: 'Văn hóa & Lịch sử Việt Nam', status: 'review due', meta: '17 items · reviewed June 4', footer: '58% recall · 4 due',
+      dots: ['#3056D3','#76767C','#A9A9A4','#A9A9A4','#D2D2CD','#D2D2CD','#D2D2CD','#EFEFEC','#EFEFEC','#EFEFEC'] },
+    { title: 'Behavioral Economics', status: 'steady', meta: '12 items · reviewed May 28', footer: '71% recall · 2 due',
+      dots: ['#3056D3','#76767C','#A9A9A4','#A9A9A4','#A9A9A4','#D2D2CD','#D2D2CD','#D2D2CD','#EFEFEC','#EFEFEC'] },
+    { title: 'Climate & Energy', status: 'idle', meta: '9 items · reviewed May 21', footer: '79% recall · nothing due',
+      dots: ['#3056D3','#76767C','#76767C','#A9A9A4','#A9A9A4','#A9A9A4','#A9A9A4','#D2D2CD','#D2D2CD','#EFEFEC'] },
+  ];
+
+  fadingItems = [
+    { id: 'f1', title: 'The generation effect', days: 47, level: 0.42 },
+    { id: 'f2', title: 'Tết Mậu Thân 1968 — bối cảnh truyền thông', days: 41, level: 0.5 },
+    { id: 'f3', title: 'Ebbinghaus & the savings method', days: 38, level: 0.64 },
+    { id: 'f4', title: 'Loss aversion vs. the endowment effect', days: 33, level: 0.76 },
+    { id: 'f5', title: "Orwell's six rules for writers", days: 29, level: 0.88 },
+  ];
+
+  questions = [
+    { id: 'q1', prompt: 'Which practice most improves long-term retention?',
+      options: ['Re-reading highlighted passages', 'Spaced self-quizzing, just as forgetting begins', 'Copying notes out verbatim'],
+      correct: 1, explain: 'Rooted in Make It Stick, ch. 4 — the retrieval struggle is what sets the memory.' },
+    { id: 'q2', prompt: 'Đường cong lãng quên của Ebbinghaus mô tả điều gì?',
+      options: ['Tốc độ quên dốc nhất ngay sau khi học, rồi giảm dần', 'Trí nhớ tăng tuyến tính theo số lần ôn tập', 'Giấc ngủ không ảnh hưởng đến việc ghi nhớ'],
+      correct: 0, explain: 'Đường cong dốc nhất ngay sau khi học rồi thoải dần — vì vậy ôn tập cách quãng lại hiệu quả.' },
+    { id: 'q3', prompt: "Which of Orwell's six rules overrides the others?",
+      options: ['Never use a long word where a short one will do', 'Break any of these rules sooner than say anything barbarous'],
+      correct: 1, explain: 'Rule vi puts judgment before dogma — break any rule sooner than write something outright barbarous.' },
+  ];
+
+  libraryData = [
+    { name: 'The Craft of the Essay', count: 31, items: [
+      { title: "Orwell's six rules for writers", source: "PDF · Politics and the English Language", reviewed: "29d ago", recall: 71, fading: false },
+      { title: "Didion — On Keeping a Notebook", source: "Article · Slouching Towards Bethlehem", reviewed: "12d ago", recall: 88, fading: false },
+      { title: "The lede and the nut graf", source: "Note · craft", reviewed: "5d ago", recall: 92, fading: false },
+      { title: "Show, don't tell — and when to ignore it", source: "Article", reviewed: "18d ago", recall: 80, fading: false },
+    ] },
+    { name: 'Memory & Attention', count: 24, items: [
+      { title: "The generation effect", source: "PDF · Make It Stick, ch. 4", reviewed: "47d ago", recall: 18, fading: true },
+      { title: "Ebbinghaus & the savings method", source: "Article · forgetting curve", reviewed: "38d ago", recall: 33, fading: true },
+      { title: "Storage vs. retrieval strength", source: "Paper · R. Bjork", reviewed: "9d ago", recall: 84, fading: false },
+      { title: "Spaced repetition intervals", source: "Note · review schedule", reviewed: "3d ago", recall: 90, fading: false },
+    ] },
+    { name: 'Văn hóa & Lịch sử Việt Nam', count: 17, items: [
+      { title: "Tết Mậu Thân 1968 — bối cảnh truyền thông", source: "PDF · báo chí & ký ức", reviewed: "41d ago", recall: 26, fading: true },
+      { title: "Báo Tết Sài Gòn trước 1975", source: "Lưu trữ cá nhân", reviewed: "22d ago", recall: 64, fading: false },
+      { title: "Chữ Quốc ngữ và báo chí đầu thế kỷ 20", source: "Bài viết · Tia Sáng", reviewed: "15d ago", recall: 77, fading: false },
+    ] },
+    { name: 'Behavioral Economics', count: 12, items: [
+      { title: "Loss aversion vs. the endowment effect", source: "Note · Misbehaving", reviewed: "33d ago", recall: 42, fading: true },
+      { title: "Prospect theory — the basics", source: "Paper · Kahneman & Tversky", reviewed: "19d ago", recall: 73, fading: false },
+      { title: "Anchoring in negotiations", source: "Article", reviewed: "8d ago", recall: 86, fading: false },
+    ] },
+    { name: 'Climate & Energy', count: 9, items: [
+      { title: "Levelized cost of solar, 2026", source: "Report · IEA", reviewed: "11d ago", recall: 79, fading: false },
+      { title: "Long-duration grid storage", source: "Article", reviewed: "21d ago", recall: 68, fading: false },
+    ] },
+  ];
+
+  feedData = [
+    { id: 'a1', pub: "Nature Human Behaviour", date: "Jun 10", relatedTo: "Memory & Attention",
+      title: "Why testing yourself beats highlighting", blurb: "A 2026 meta-analysis across 18 studies finds retrieval practice outperforms re-reading for durable recall — echoing what your own notes already argue.", why: "Because you keep reviewing the generation effect and spacing.", body: ["For decades, the highlighter has been the default study tool. A new meta-analysis spanning 18 controlled studies suggests it optimizes for the wrong thing: recognition in the moment rather than recall later.", "When learners closed the book and reconstructed what they had read, their long-term recall beat re-readers by a wide margin — even though the re-readers consistently reported feeling more confident.", "That confidence gap is the catch. Fluency while reading is a poor predictor of whether the material will still be available a week later. The effort of retrieval, by contrast, is precisely what strengthens the trace.", "The practical takeaway echoes what many writers already do by instinct: draft from memory first, then return to the source to fill the gaps."] },
+    { id: 'a2', pub: "Aeon", date: "Jun 8", relatedTo: "Memory & Attention",
+      title: "The forgetting curve, 140 years on", blurb: "How Ebbinghaus's savings method holds up against modern neuroscience — and the places where it quietly breaks.", why: "Builds on “Ebbinghaus & the savings method”.", body: ["In 1885, Hermann Ebbinghaus memorized nonsense syllables and tested himself at intervals, plotting the first forgetting curve. Its shape — steep at first, then leveling off — has proven remarkably durable.", "What modern neuroscience adds is mechanism. Each act of retrieval appears to partially reconsolidate a memory, resetting its decay and flattening the curve a little more each time.", "But the curve is not destiny. Reviewing just as forgetting begins produces the largest gains — the principle behind every spaced-repetition system in use today."] },
+    { id: 'a3', pub: "Tia Sáng", date: "Jun 7", relatedTo: "Văn hóa & Lịch sử VN",
+      title: "Báo chí Việt Nam thời kỳ Đổi Mới", blurb: "Một khảo sát về cách báo chí định hình ký ức tập thể sau 1986 — bổ sung cho bộ sưu tập lịch sử của bạn.", why: "Liên quan đến “báo chí và ký ức tập thể”.", body: ["Sau năm 1986, báo chí Việt Nam bước vào một giai đoạn chuyển mình: vừa là kênh thông tin, vừa là nơi định hình ký ức tập thể về chính thời kỳ đang diễn ra.", "Việc lựa chọn điều gì được tường thuật — và tường thuật như thế nào — dần trở thành một dạng biên tập ký ức, nơi mỗi lần kể lại là một lần viết lại sự kiện.", "Bài khảo sát đối chiếu các số báo Tết qua nhiều thập niên, cho thấy cùng một sự kiện có thể được ghi nhớ rất khác nhau tùy vào thời điểm nhắc lại."] },
+    { id: 'a4', pub: "The Atlantic", date: "Jun 6", relatedTo: "The Craft of the Essay",
+      title: "What the essay owes the letter", blurb: "On the personal essay's roots in correspondence, and why the strongest essays still read like a letter to one reader.", why: "Matches your essay-craft reading.", body: ["The personal essay did not begin in the lecture hall. Its earliest forms were letters — Seneca writing to Lucilius, Montaigne addressing no one in particular and everyone in effect.", "What the letter lends the essay is a sense of address: the feeling that one specific reader is being spoken to, even when the real audience is the whole world.", "The strongest contemporary essays preserve that intimacy. They risk the first person, they digress the way a letter does, and they trust the reader to keep up."] },
+    { id: 'a5', pub: "Behavioral Scientist", date: "Jun 4", relatedTo: "Behavioral Economics",
+      title: "Prospect theory and everyday risk", blurb: "Loss aversion shows up in insurance, investing, and habit-building. A practical tour with fresh 2026 field data.", why: "Extends “loss aversion vs. the endowment effect”.", body: ["Prospect theory's central insight is deceptively simple: we feel losses more sharply than equivalent gains. Losing 100 dollars stings more than finding 100 delights.", "That asymmetry quietly shapes ordinary decisions — why we over-insure small risks, hold losing investments too long, and judge the same choice differently depending on how it is framed.", "Fresh 2026 field data extends the pattern to habit-building apps, where framing a streak as something to lose outperforms framing it as something to gain."] },
+    { id: 'a6', pub: "IEA", date: "Jun 1", relatedTo: "Climate & Energy",
+      title: "Long-duration storage: the grid's next bottleneck", blurb: "Why 100-hour storage, not generation, may decide how fast grids decarbonize this decade.", why: "Related to your grid-storage notes.", body: ["As solar and wind costs collapse, the binding constraint on clean grids is shifting from generation to storage — specifically, storage that lasts longer than a few hours.", "Lithium-ion batteries excel at smoothing daily peaks but struggle economically beyond four to eight hours. Bridging multi-day lulls calls for different chemistries entirely.", "Iron-air, thermal, and pumped-hydro approaches are competing to fill the 100-hour gap. Which one wins may decide how quickly grids can run on renewables alone."] },
+  ];
+
+  history = [
+    { id: 'c1', title: 'Spacing vs. cramming', when: 'Today', preview: 'Why does spacing work better than cramming?', messages: [
+      { role: 'you', text: 'Why does spacing work better than cramming, according to my sources?' },
+      { role: 'retain', text: 'Your sources give two reinforcing answers. The cognitive one: letting an idea fade slightly before retrieving it makes retrieval harder — and that difficulty is what consolidates the memory. Cramming feels fluent, but fluency predicts retention poorly. And from your own note: spacing turns review into writing material — re-meeting an idea weeks later, you meet it as a slightly different writer.',
+        sources: [ { n: '1', label: 'Make It Stick — ch. 4, p. 81' }, { n: '2', label: '"The Testing Effect" — R. Bjork' }, { n: '3', label: 'Your note — "Drafting from memory", June 3' } ] },
+      { role: 'you', text: 'Các nguồn của tôi nói gì về ký ức tập thể?' },
+      { role: 'retain', text: 'Hai nguồn trong bộ sưu tập của bạn xem ký ức tập thể như một quá trình biên tập liên tục — không phải kho lưu trữ tĩnh. Báo chí chọn điều gì được nhắc lại, và mỗi lần nhắc lại định hình lại chính sự kiện.',
+        sources: [ { n: '1', label: '"Báo chí và ký ức tập thể", Tia Sáng' } ] },
+    ] },
+    { id: 'c2', title: 'The generation effect', when: 'Yesterday', preview: 'What is the generation effect?', messages: [
+      { role: 'you', text: 'What is the generation effect?' },
+      { role: 'retain', text: 'Across your sources, the generation effect is the finding that information you produce yourself — by recalling it or working it out — is remembered far better than the same information simply re-read. It is why drafting an answer from memory beats re-reading the passage.',
+        sources: [ { n: '1', label: 'Make It Stick — ch. 4' } ] },
+    ] },
+    { id: 'c3', title: "Orwell's six rules", when: 'Jun 9', preview: "What is the last of Orwell's rules?", messages: [
+      { role: 'you', text: "What is the last of Orwell's six rules for writers?" },
+      { role: 'retain', text: 'The sixth rule overrides the rest: “Break any of these rules sooner than say anything outright barbarous.” Orwell places judgment above the five mechanical rules that come before it.',
+        sources: [ { n: '1', label: 'Politics and the English Language' } ] },
+    ] },
+  ];
+
+  componentDidMount() {
+    if (!this.state.chat.length && this.state.activeConv) {
+      const h = this.history.find((c) => c.id === this.state.activeConv);
+      if (h) this.setState({ chat: h.messages.slice() });
+    }
+  }
+
+  selectConv(id) {
+    const h = this.history.find((c) => c.id === id);
+    if (h) this.setState({ chat: h.messages.slice(), activeConv: id, screen: 'ask', popupOpen: false });
+  }
+  newConv() { this.setState({ chat: [], activeConv: null, draft: '' }); }
+  togglePopup() { this.setState({ popupOpen: !this.state.popupOpen }); }
+
+  choose(qId, idx) {
+    if (this.state.revealed[qId] != null) return;
+    this.setState({ revealed: { ...this.state.revealed, [qId]: idx } });
+  }
+  revive(id) {
+    if (this.state.revived[id]) return;
+    this.setState({ revived: { ...this.state.revived, [id]: true } });
+  }
+  waterAll() {
+    const all = {};
+    this.fadingItems.forEach((it) => { all[it.id] = true; });
+    this.setState({ revived: all });
+  }
+  removeScope(name) { this.setState({ scopes: this.state.scopes.filter((s) => s !== name) }); }
+  send() {
+    const d = (this.state.draft || '').trim();
+    if (!d) return;
+    const reply = { role: 'retain',
+      text: 'Looking across the collections in scope, the closest passages agree: your sources favor spaced retrieval over re-reading, and your notes treat each review as raw material for writing. Open a source below to read the passage.',
+      sources: [ { n: '1', label: 'Make It Stick — ch. 4' }, { n: '2', label: 'Your note — June 3' } ] };
+    this.setState({ chat: [...this.state.chat, { role: 'you', text: d }, reply], draft: '' });
+  }
+
+  setFilter(c) { this.setState({ libFilter: c, openKnowledge: null }); }
+  openCollection(name) { this.setState({ screen: 'library', libFilter: name, openArticle: null }); }
+  toggleSave(id) { this.setState({ saved: { ...this.state.saved, [id]: !this.state.saved[id] } }); }
+  openAdd() { this.setState({ addOpen: true, addStep: 1, addType: null, addTitle: '', addCol: '', addNewCol: '' }); }
+  closeAdd() { this.setState({ addOpen: false }); }
+  pickType(t) { this.setState({ addType: t, addStep: 2 }); }
+  submitAdd() {
+    const col = (this.state.addNewCol || '').trim() || this.state.addCol;
+    const title = (this.state.addTitle || '').trim();
+    if (!title || !col) return;
+    const labels = { pdf: 'PDF · uploaded', url: 'Article · from URL', note: 'Note', notion: 'Imported · Notion', nb: 'Imported · NotebookLM' };
+    const entry = { collection: col, title: title, typeLabel: labels[this.state.addType] || 'Note' };
+    this.setState({ added: [...this.state.added, entry], lastAdded: { title: title, col: col }, addStep: 3 });
+  }
+  addAnother() { this.setState({ addStep: 1, addType: null, addTitle: '', addCol: '', addNewCol: '' }); }
+  viewInLibrary() { const c = this.state.lastAdded ? this.state.lastAdded.col : 'all'; this.setState({ addOpen: false, screen: 'library', libFilter: c }); }
+
+  renderVals() {
+    const screen = this.state.screen;
+    const navStyle = (active) => active
+      ? 'font-size:14px; font-weight:600; color:#FAFAF9; background:#3056D3; border-radius:999px; padding:9px 18px; cursor:pointer;'
+      : 'font-size:14px; font-weight:500; color:#76767C; border-radius:999px; padding:9px 18px; cursor:pointer;';
+    const R = this.state.revealed;
+    const revived = this.state.revived;
+
+    const wilting = this.fadingItems.map((it) => {
+      const isRev = !!revived[it.id];
+      const op = isRev ? 1 : it.level;
+      const diamond = isRev ? '#76767C' : (it.level < 0.5 ? '#C2C2BD' : (it.level < 0.7 ? '#A9A9A4' : '#A9A9A4'));
+      return {
+        title: it.title,
+        daysLabel: isRev ? 'reviewed just now' : (it.days + 'd'),
+        rowStyle: 'display:flex; align-items:center; gap:12px; padding:13px 10px; border-bottom:1px solid #E8E8E5; border-radius:8px; transition:opacity .5s ease;' + (isRev ? ' animation:tended 1.1s ease;' : ''),
+        diamondStyle: 'width:12px; height:12px; border-radius:0 50% 0 50%; transform:rotate(45deg); flex-shrink:0; transition:background .5s ease,opacity .5s ease; opacity:' + op + '; background:' + diamond + ';',
+        titleStyle: 'flex:1; font-size:14px; color:#1B1B1F; transition:opacity .5s ease; opacity:' + op + ';',
+        daysStyle: 'font-size:12px; color:#A9A9A4; white-space:nowrap;',
+        btnText: isRev ? '✓ Reviewed' : 'Review',
+        btnStyle: 'font-size:12.5px; font-weight:600; border-radius:999px; padding:6px 14px; white-space:nowrap; cursor:' + (isRev ? 'default;' : 'pointer;') + (isRev ? ' color:#76767C; background:#EFEFEC;' : ' color:#3056D3; background:#EFEFEC;'),
+        onRevive: () => this.revive(it.id),
+      };
+    });
+    const wiltingCount = this.fadingItems.filter((it) => !revived[it.id]).length;
+
+    const questions = this.questions.map((q) => {
+      const chosen = R[q.id];
+      const answered = chosen != null;
+      const options = q.options.map((text, i) => {
+        const isCorrect = i === q.correct;
+        const isChosen = chosen === i;
+        let border = '#E8E8E5', bg = '#FFFFFF', extra = '', anim = '';
+        let textCss = 'font-size:14.5px; color:#3A3A36; flex:1;';
+        let showDiamond = false, badgeText = '', badgeColor = '';
+        if (!answered) {
+          extra = 'cursor:pointer;';
+        } else {
+          extra = 'cursor:default;';
+          if (isCorrect) {
+            border = '#3056D3'; bg = '#F4F6FD'; anim = ' animation:bloomIn .5s ease;';
+            textCss = 'font-size:14.5px; color:#1B1B1F; font-weight:600; flex:1;';
+            showDiamond = true; badgeText = 'CORRECT'; badgeColor = '#76767C';
+          } else if (isChosen) {
+            border = '#A9A9A4'; bg = '#EFEFEC';
+            badgeText = 'NOT QUITE'; badgeColor = '#76767C';
+          } else {
+            extra = 'cursor:default; opacity:0.5;';
+          }
+        }
+        return {
+          text,
+          rowStyle: 'display:flex; align-items:center; gap:12px; border:1.5px solid ' + border + '; background:' + bg + '; border-radius:12px; padding:12px 16px; transition:background .25s,border-color .25s,opacity .25s;' + extra + anim,
+          textStyle: textCss,
+          showDiamond,
+          diamondStyle: 'width:14px; height:14px; border-radius:0 50% 0 50%; transform:rotate(45deg); flex-shrink:0; background:#3056D3;',
+          showBadge: answered && (isCorrect || isChosen),
+          badgeText,
+          badgeStyle: 'font-size:11px; font-weight:700; letter-spacing:0.04em; white-space:nowrap; color:' + badgeColor + ';',
+          onClick: () => this.choose(q.id, i),
+        };
+      });
+      return { prompt: q.prompt, explain: q.explain, answered, options };
+    });
+
+    const digestData = [
+      { id: 'f3', tag: 'FADING · 38 DAYS UNREVIEWED', title: 'The Ebbinghaus savings method', body: 'Relearning is faster than first learning — the time saved measures what memory silently kept.', btn: 'Re-read the passage' },
+      { id: 'f2', tag: 'ĐANG MỜ DẦN · 41 NGÀY CHƯA ÔN', title: 'Tết Mậu Thân 1968 — bối cảnh truyền thông', body: 'Cuộc chiến đầu tiên diễn ra trong phòng khách — dư luận đổi chiều trước cả chiến trường.', btn: 'Đọc lại đoạn trích' },
+    ];
+    const digestWilting = digestData.map((d) => {
+      const isRev = !!revived[d.id];
+      return {
+        title: d.title, body: d.body,
+        tag: isRev ? 'REVIEWED · JUST NOW' : d.tag,
+        cardStyle: 'background:#FFFFFF; border-radius:18px; padding:24px 28px; margin-top:16px; border:1px solid ' + (isRev ? '#C2C2BD' : '#E8E8E5') + '; transition:border-color .5s ease;' + (isRev ? ' animation:tended 1.1s ease;' : ''),
+        diamondStyle: 'width:12px; height:12px; border-radius:0 50% 0 50%; transform:rotate(45deg); transition:background .5s ease; background:' + (isRev ? '#76767C' : '#C2C2BD') + ';',
+        tagStyle: 'font-size:12px; font-weight:700; letter-spacing:0.06em; color:' + (isRev ? '#3056D3' : '#76767C') + ';',
+        titleStyle: 'font-family:"Epilogue",sans-serif; font-size:19px; font-weight:600; color:#1B1B1F; margin-top:12px; transition:opacity .5s ease; opacity:' + (isRev ? '1' : '0.55') + ';',
+        btnText: isRev ? '✓ Reviewed' : d.btn,
+        btnStyle: 'display:inline-block; font-size:13.5px; font-weight:600; border-radius:999px; padding:9px 20px; margin-top:14px; cursor:' + (isRev ? 'default;' : 'pointer;') + (isRev ? ' color:#76767C; background:#EFEFEC;' : ' color:#FFFFFF; background:#3056D3;'),
+        onRevive: () => this.revive(d.id),
+      };
+    });
+
+    const chat = this.state.chat.map((m) => {
+      const you = m.role === 'you';
+      return {
+        text: m.text,
+        you,
+        popWrap: you ? 'display: flex; justify-content: flex-end' : 'display: flex; justify-content: flex-start',
+        popBubble: you
+          ? 'background: #3056D3; color: #FAFAF9; border-radius: 14px 14px 4px 14px; padding: 9px 13px; max-width: 82%; font-size: 13.5px; line-height: 1.5'
+          : 'background: #FFFFFF; border: 1px solid #E8E8E5; color: #3A3A36; border-radius: 14px 14px 14px 4px; padding: 9px 13px; max-width: 88%; font-size: 13.5px; line-height: 1.55',
+        wrapStyle: you ? 'display:flex; justify-content:flex-end; margin-top:24px;' : 'margin-top:16px;',
+        bubbleStyle: you
+          ? 'background:#3056D3; color:#FAFAF9; border-radius:18px 18px 4px 18px; padding:14px 20px; max-width:480px; font-size:15px; line-height:1.6;'
+          : 'background:#FFFFFF; border:1px solid #E8E8E5; border-radius:18px 18px 18px 4px; padding:22px 26px; max-width:560px;',
+        textStyle: you ? '' : 'font-size:15px; line-height:1.7; color:#3A3A36; margin:0;',
+        showSources: !you && !!(m.sources && m.sources.length),
+        sources: (m.sources || []).map((s) => ({ n: s.n, label: s.label })),
+      };
+    });
+
+    const libFilter = this.state.libFilter || 'all';
+    const chip = (active) => 'font-size:13px; font-weight:600; border-radius:999px; padding:7px 14px; cursor:pointer; ' + (active ? 'color:#FAFAF9; background:#3056D3;' : 'color:#76767C; background:#EFEFEC;');
+    const mergedGroups = this.libraryData.map((g) => ({ name: g.name, count: g.count, items: g.items.slice() }));
+    const gmap = {};
+    mergedGroups.forEach((g) => { gmap[g.name] = g; });
+    (this.state.added || []).forEach((a) => {
+      let g = gmap[a.collection];
+      if (!g) { g = { name: a.collection, count: 0, items: [] }; gmap[a.collection] = g; mergedGroups.push(g); }
+      g.count += 1;
+      g.items.unshift({ title: a.title, source: a.typeLabel, reviewed: '', recall: null, fading: false, isNew: true });
+    });
+    const libFilters = ['All'].concat(mergedGroups.map((g) => g.name)).map((c) => {
+      const key = c === 'All' ? 'all' : c;
+      return { label: c, style: chip(key === libFilter), onClick: () => this.setFilter(key) };
+    });
+    const reviewDays = (it) => {
+      if (it.isNew) return -1;
+      const m = /(\d+)\s*d/.exec(it.reviewed || '');
+      return m ? parseInt(m[1], 10) : 0;
+    };
+    const libGroups = mergedGroups.filter((g) => libFilter === 'all' || g.name === libFilter).map((g) => ({
+      name: g.name, count: g.count + ' items',
+      items: g.items.slice().sort((a, b) => (b.fading - a.fading) || (reviewDays(b) - reviewDays(a))).map((it) => ({
+        title: it.title,
+        onOpen: () => this.setState({ openKnowledge: it.title }),
+        meta: it.isNew ? (it.source + ' · added just now') : (it.source + ' · reviewed ' + it.reviewed),
+        recallLabel: it.isNew ? 'Just added' : (it.recall + '% recall'),
+        recallStyle: 'font-size:12.5px; font-weight:600; white-space:nowrap; color:' + (it.isNew ? '#3056D3' : (it.fading ? '#76767C' : '#1B1B1F')) + ';',
+        dotStyle: 'width:8px; height:8px; border-radius:50%; flex-shrink:0; background:' + (it.isNew ? '#3056D3' : (it.fading ? '#C2C2BD' : '#3056D3')) + ';',
+      })),
+    }));
+    const feed = this.feedData.map((a) => {
+      const isSaved = !!this.state.saved[a.id];
+      return {
+        pub: a.pub, date: a.date, title: a.title, blurb: a.blurb, why: a.why, relatedTo: a.relatedTo,
+        relStyle: 'font-size:11.5px; font-weight:700; letter-spacing:0.03em; color:#3056D3; background:#F4F6FD; border-radius:999px; padding:4px 11px; white-space:nowrap;',
+        saveText: isSaved ? '✓ Saved' : 'Save',
+        saveStyle: 'font-size:13px; font-weight:600; border-radius:999px; padding:8px 18px; cursor:pointer; ' + (isSaved ? 'color:#76767C; background:#EFEFEC;' : 'color:#FAFAF9; background:#3056D3;'),
+        onSave: (e) => { if (e) e.stopPropagation(); this.toggleSave(a.id); },
+        onOpen: () => this.setState({ openArticle: a.id }),
+        addText: 'Add to ' + a.relatedTo,
+      };
+    });
+
+    const kSummaries = {
+      "Orwell's six rules for writers": "Six rules for clear prose, capped by a seventh that overrides them all: break any rule sooner than say anything outright barbarous. Judgment before dogma.",
+      "Didion — On Keeping a Notebook": "The notebook isn't a record of what happened but of how it felt to be there — 'how it felt to me.' Keep it for yourself, not for accuracy.",
+      "The lede and the nut graf": "The lede earns attention; the nut graf tells the reader why the piece exists. Most drafts bury the second and over-polish the first.",
+      "Show, don't tell — and when to ignore it": "Concrete scene beats summary — until pace demands otherwise. Telling is a tool for compression, not a failure of craft.",
+      "The generation effect": "Producing an answer yourself — rather than re-reading it — is what burns it into memory. The effort of retrieval is the mechanism, not a side effect.",
+      "Ebbinghaus & the savings method": "Relearning is faster than first learning; the time saved is Ebbinghaus's measure of what memory silently kept. Forgetting is rarely total.",
+      "Storage vs. retrieval strength": "Bjork's distinction: how well something is learned (storage) is separate from how easily it comes to mind now (retrieval). Highlights feel familiar yet stay unproducible.",
+      "Spaced repetition intervals": "Reviewing just as forgetting begins yields the largest gains. Each successful recall stretches the next interval.",
+      "Tết Mậu Thân 1968 — bối cảnh truyền thông": "Cuộc tổng tiến công được tường thuật gần như trực tiếp trên truyền hình Mỹ — lần đầu một cuộc chiến diễn ra trong phòng khách, và dư luận đổi chiều trước cả chiến trường.",
+      "Báo Tết Sài Gòn trước 1975": "Báo Tết là một thể loại riêng: vừa lưu giữ vừa biên tập ký ức về một năm vừa qua, định hình cách cộng đồng nhớ về chính mình.",
+      "Chữ Quốc ngữ và báo chí đầu thế kỷ 20": "Sự lan rộng của chữ Quốc ngữ gắn liền với báo chí — phương tiện vừa phổ biến chữ viết mới, vừa hình thành một công chúng đọc hiện đại.",
+      "Loss aversion vs. the endowment effect": "We feel losses more sharply than equal gains (loss aversion); once we own something, we value it more (endowment). Related, but not identical, asymmetries.",
+      "Prospect theory — the basics": "People weigh gains and losses from a reference point, not absolute wealth — and overweight small probabilities. The shape of the value function explains everyday risk.",
+      "Anchoring in negotiations": "The first number stated quietly sets the gravitational center of the whole negotiation, even when both sides know it's arbitrary.",
+      "Levelized cost of solar, 2026": "Solar's levelized cost continues to fall below most alternatives — shifting the binding constraint on clean grids from generation to storage.",
+      "Long-duration grid storage": "Beyond a few hours, lithium-ion struggles economically. Bridging multi-day lulls calls for different chemistries — the 100-hour gap is the grid's next bottleneck.",
+    };
+    const kTitle = this.state.openKnowledge;
+    let knowledgeView = null;
+    if (kTitle) {
+      let raw = null, col = null;
+      mergedGroups.forEach((g) => g.items.forEach((it) => { if (it.title === kTitle) { raw = it; col = g.name; } }));
+      if (raw) {
+        const isNew = !!raw.isNew;
+        const fading = !!raw.fading;
+        const pct = isNew ? 0 : raw.recall;
+        const status = isNew ? 'New' : (fading ? 'Fading' : (pct >= 80 ? 'Strong' : 'Steady'));
+        const attn = isNew || fading;
+        knowledgeView = {
+          title: raw.title,
+          collection: col,
+          metaLine: isNew ? (raw.source + ' · added just now') : (raw.source + ' · reviewed ' + raw.reviewed),
+          statusLabel: status,
+          statusStyle: 'font-size:12px; font-weight:600; border-radius:999px; padding:5px 12px; white-space:nowrap; ' + (attn ? 'color:#3056D3; background:#F4F6FD;' : 'color:#76767C; background:#EFEFEC;'),
+          recallLabel: isNew ? 'Not yet reviewed' : (pct + '% recall'),
+          meterStyle: 'width:' + (isNew ? 4 : pct) + '%; height:10px; border-radius:999px; background:' + (fading ? '#C2C2BD' : (pct >= 80 ? '#3056D3' : '#5B7BD6')) + ';',
+          nextReview: isNew ? 'Scheduled for its first review tomorrow.' : (fading ? 'Overdue — a quick review is recommended now.' : ('On track · next review in ' + (pct >= 85 ? 14 : 7) + ' days.')),
+          summary: kSummaries[raw.title] || ('A saved item in your ' + col + ' collection.'),
+          onReview: () => this.setState({ openKnowledge: null, screen: 'digest' }),
+          onAsk: () => this.setState({ openKnowledge: null, screen: 'ask', scopes: [col] }),
+        };
+      }
+    }
+    const knowledgeOpen = !!knowledgeView;
+
+    const openId = this.state.openArticle;
+    let feedView = null;
+    if (openId) {
+      const a = this.feedData.find((x) => x.id === openId);
+      if (a) {
+        const isSaved = !!this.state.saved[a.id];
+        feedView = {
+          pub: a.pub, date: a.date, title: a.title, relatedTo: a.relatedTo, why: a.why, body: a.body,
+          relStyle: 'font-size:11.5px; font-weight:700; letter-spacing:0.03em; color:#3056D3; background:#F4F6FD; border-radius:999px; padding:4px 11px; white-space:nowrap;',
+          saveText: isSaved ? '✓ Saved' : 'Save to ' + a.relatedTo,
+          saveStyle: 'font-size:13px; font-weight:600; border-radius:999px; padding:9px 20px; cursor:pointer; ' + (isSaved ? 'color:#76767C; background:#EFEFEC;' : 'color:#FAFAF9; background:#3056D3;'),
+          onSave: (e) => { if (e) e.stopPropagation(); this.toggleSave(a.id); },
+        };
+      }
+    }
+    const articleOpen = !!feedView;
+
+    const addType = this.state.addType;
+    const addColSel = (this.state.addNewCol || '').trim() || this.state.addCol;
+    const addCanSubmit = !!((this.state.addTitle || '').trim() && addColSel);
+    const addCols = this.libraryData.map((g) => ({
+      label: g.name,
+      style: chip(this.state.addCol === g.name && !(this.state.addNewCol || '').trim()),
+      onClick: () => this.setState({ addCol: g.name }),
+    }));
+    const la = this.state.lastAdded || { title: '', col: '' };
+
+    return {
+      isGarden: screen === 'garden',
+      isLibrary: screen === 'library',
+      isFeed: screen === 'feed',
+      libFilters,
+      libGroups,
+      feed,
+      feedView,
+      articleOpen,
+      articleClosed: !articleOpen,
+      closeArticle: () => this.setState({ openArticle: null }),
+      knowledgeView,
+      knowledgeOpen,
+      libraryListClosed: !knowledgeOpen,
+      closeKnowledge: () => this.setState({ openKnowledge: null }),
+      addOpen: this.state.addOpen,
+      addStep1: this.state.addStep === 1,
+      addStep2: this.state.addStep === 2,
+      addStep3: this.state.addStep === 3,
+      isPdf: addType === 'pdf',
+      isUrl: addType === 'url',
+      isNote: addType === 'note',
+      isNotion: addType === 'notion',
+      isNb: addType === 'nb',
+      addTitleVal: this.state.addTitle,
+      onAddTitle: (e) => this.setState({ addTitle: e.target.value }),
+      addNewColVal: this.state.addNewCol,
+      onAddNewCol: (e) => this.setState({ addNewCol: e.target.value }),
+      addCols,
+      addCanSubmit,
+      addSubmitStyle: 'font-size:14px; font-weight:600; border-radius:999px; padding:11px 24px; ' + (addCanSubmit ? 'color:#FAFAF9; background:#3056D3; cursor:pointer;' : 'color:#A9A9A4; background:#EFEFEC; cursor:default;'),
+      openAdd: () => this.openAdd(),
+      closeAdd: () => this.closeAdd(),
+      stop: (e) => e.stopPropagation(),
+      pickPdf: () => this.pickType('pdf'),
+      pickUrl: () => this.pickType('url'),
+      pickNote: () => this.pickType('note'),
+      pickNotion: () => this.pickType('notion'),
+      pickNb: () => this.pickType('nb'),
+      backToType: () => this.setState({ addStep: 1 }),
+      submitAdd: () => this.submitAdd(),
+      addAnother: () => this.addAnother(),
+      viewInLibrary: () => this.viewInLibrary(),
+      addedTitle: la.title,
+      addedCol: la.col,
+      isDigest: screen === 'digest',
+      isAsk: screen === 'ask',
+      goGarden: () => this.setState({ screen: 'garden', openKnowledge: null }),
+      goDigest: () => this.setState({ screen: 'digest', openKnowledge: null }),
+      goAsk: () => this.setState({ screen: 'ask', openKnowledge: null }),
+      goLibrary: () => this.setState({ screen: 'library', openKnowledge: null }),
+      goFeed: () => this.setState({ screen: 'feed', openArticle: null, openKnowledge: null }),
+      conversations: this.history.map((c) => ({ title: c.title, when: c.when, preview: c.preview, onClick: () => this.selectConv(c.id), style: 'border: 1px solid ' + (this.state.activeConv === c.id ? '#3056D3' : '#E8E8E5') + '; background: ' + (this.state.activeConv === c.id ? '#F4F6FD' : '#FFFFFF') + '; border-radius: 10px; padding: 11px 14px; cursor: pointer; width: 100%; box-sizing: border-box;' })),
+      hasChat: (this.state.chat || []).length > 0,
+      noChat: !((this.state.chat || []).length > 0),
+      notAsk: screen !== 'ask',
+      isPopupOpen: this.state.popupOpen,
+      newConv: () => this.newConv(),
+      togglePopup: () => this.togglePopup(),
+      navGarden: navStyle(screen === 'garden'),
+      navLibrary: navStyle(screen === 'library'),
+      navFeed: navStyle(screen === 'feed'),
+      navDigest: navStyle(screen === 'digest'),
+      navAsk: navStyle(screen === 'ask'),
+      beds: this.beds.map((b) => ({
+        title: b.title, status: b.status, meta: b.meta, footer: b.footer, dots: b.dots,
+        onClick: () => this.openCollection(b.title),
+        statusStyle: 'font-size:12px; font-weight:600; border-radius:999px; padding:4px 10px; white-space:nowrap; ' +
+          (b.status === 'review due' ? 'color:#3056D3; background:#F4F6FD;' : 'color:#76767C; background:#EFEFEC;'),
+      })),
+      gardenSubtitle: wiltingCount > 0
+        ? wiltingCount + ' items fading — the oldest is 47 days unreviewed.'
+        : 'Everything is reviewed — nothing is fading right now.',
+      wilting,
+      digestWilting,
+      wiltingHeading: wiltingCount > 0 ? 'Fading — longest unreviewed' : 'All reviewed',
+      waterAllText: wiltingCount > 0 ? 'Review all' : '✓ All reviewed',
+      waterAllStyle: 'font-size:13px; font-weight:600; cursor:' + (wiltingCount > 0 ? 'pointer;' : 'default;') + ' color:' + (wiltingCount > 0 ? '#3056D3' : '#A9A9A4') + ';',
+      waterAll: () => this.waterAll(),
+      questions,
+      chat,
+      scopes: this.state.scopes.map((name) => ({ name, onRemove: () => this.removeScope(name) })),
+      hasScopes: this.state.scopes.length > 0,
+      noScopes: this.state.scopes.length === 0,
+      draft: this.state.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') this.send(); },
+      send: () => this.send(),
+    };
+  }
+}
+</script>
+</body>
+</html>

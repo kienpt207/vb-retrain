@@ -1,0 +1,1 @@
+Add instruction to CLAUDE.md to say for reference paths in plugins files respect to claude plugin folder,note this do not apply for mcp resource

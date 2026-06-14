@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-app);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--accent-select);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-400);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
